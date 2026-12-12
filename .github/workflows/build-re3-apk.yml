@@ -1,6 +1,7 @@
 name: Build re3 Android APK
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - copilot/build-re3-apk
