@@ -16,6 +16,9 @@ import android.view.WindowManager;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.re3.game.launcher.GameFolderChecker;
+import com.re3.game.launcher.GamePrefs;
+
 import org.libsdl.app.SDLActivity;
 
 import java.io.File;
@@ -65,8 +68,12 @@ public class GameActivity extends SDLActivity {
 
     private static final int REQUEST_LEGACY_STORAGE_PERMISSION = 1001;
 
-    public static File getGameDir() {
-        return new File(Environment.getExternalStorageDirectory(), GAME_FOLDER_NAME);
+    /**
+     * Folder picked in the "re3 Settings" screen, or the default
+     * "<internal storage>/GAME_FOLDER_NAME" when none was chosen.
+     */
+    public File getGameDir() {
+        return GamePrefs.gameDir(this, GAME_FOLDER_NAME);
     }
 
     @Override
@@ -85,6 +92,12 @@ public class GameActivity extends SDLActivity {
         }
 
         ensureGameControllerDb(gameDir);
+
+        // Warn (never block) when the folder does not look like a PC GTA III install.
+        GameFolderChecker.Result folderCheck = new GameFolderChecker().check(gameDir);
+        if (!folderCheck.ok()) {
+            Toast.makeText(this, folderCheck.describe(), Toast.LENGTH_LONG).show();
+        }
 
         // Draw the game (and our touch controls) behind the camera cutout
         // consistently in landscape, instead of the system letterboxing

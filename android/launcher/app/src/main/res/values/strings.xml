@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">re3</string>
+    <string name="settings_label">re3 Settings</string>
 </resources>

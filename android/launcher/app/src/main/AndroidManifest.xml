@@ -105,6 +105,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Second icon: folder picker, folder check and re3.ini editor. Does not start the game. -->
+        <activity
+            android:name=".launcher.SettingsActivity"
+            android:label="@string/settings_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
